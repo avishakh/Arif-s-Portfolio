@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arif Mridha - Portfolio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+      background-image: url('bg2.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+    }
+
+    /* Dark overlay for highlighting the background */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    header {
+      background: rgba(17,17,17,0.8);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ff3c00;
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin: 15px 0 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #ccc;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      margin-top: 20px;
+      background: #ff3c00;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e63600;
+    }
+
+    section {
+      padding: 50px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    /* Dashboard */
+    .dashboard {
+      margin-top: 30px;
+    }
+
+    .progress {
+      margin: 15px 0;
+    }
+
+    .progress span {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .bar {
+      height: 20px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      text-align: right;
+      padding-right: 10px;
+      line-height: 20px;
+      font-size: 0.8em;
+      border-radius: 10px;
+      transition: width 1s ease;
+    }
+
+    .progress:nth-child(1) .bar-fill {
+      background: #e74c3c;
+    }
+
+    .progress:nth-child(2) .bar-fill {
+      background: #3498db;
+    }
+
+    .progress:nth-child(3) .bar-fill {
+      background: #f1c40f;
+      color: #333;
+    }
+
+    /* Showreel */
+    .showreel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .reel-item {
+      background: rgba(255,255,255,0.9);
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .reel-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .reel-item video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .reel-content {
+      padding: 15px;
+    }
+
+    .reel-content h3 {
+      margin: 0 0 10px;
+      color: #ff3c00;
+    }
+
+    .reel-content p {
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .service {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      color: #fff;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+
+    .service h3 {
+      margin-bottom: 10px;
+      color: #ff3c00;
+    }
+
+    .service p {
+      color: #ddd;
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+    }
+
+    .contact a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 24px;
+      background: #ff3c00;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .contact a:hover {
+      background: #e63600;
+    }
+
+    .contact p {
+      margin-top: 10px;
+      font-size: 1.1em;
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      background: rgba(17,17,17,0.8);
+      color: white;
+      padding: 15px;
+      margin-top: 30px;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Hero Section -->
+  <header>
+    <img src="arif.jpg" alt="Arif Mridha">
+    <h1>Arif Mridha</h1>
+    <p>Professional Video Editor</p>
+    <a class="btn" href="https://drive.google.com/drive/folders/1ETEDYyvom-6GxKCaZmZ4X0tXy3aw7Yji" target="_blank">My Works</a>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="text-align:center;">
+      I’m Arif, a creative video editor who turns ideas into compelling visual stories. With a strong eye for detail and a passion for sleek, cinematic aesthetics, I craft videos that feel modern, professional, and engaging.
+      <br><br>
+      My editing style is defined by minimal design, dark mode aesthetics, bold typography, smooth transitions, and carefully chosen accent colors. I believe every project has its own rhythm, and I focus on finding the perfect balance between creativity and professionalism to bring that rhythm to life.
+      <br><br>
+      Over the years, I’ve worked on a variety of projects—ranging from short-form content and cinematic storytelling to brand campaigns and personal edits. No matter the scope, I adapt quickly and ensure the final output reflects both the client’s vision and my unique editing touch.
+      <br><br>
+      For me, video editing isn’t just about cutting clips—it’s about creating an experience that captures attention and leaves a lasting impression.
+    </p>
+  </section>
+
+  <!-- Showreel -->
+  <section id="showreel">
+    <h2>Showreel</h2>
+    <div class="showreel">
+      <div class="reel-item">
+        <video controls>
+          <source src="dhon.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="reel-content">
+          <h3>Nature Project</h3>
+          <p>Music video edit showcasing creative transitions and effects.</p>
+        </div>
+      </div>
+
+      <div class="reel-item">
+        <video controls>
+          <source src="animal.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="reel-content">
+          <h3>Cymatic Film</h3>
+          <p>Cinematic storytelling with seamless editing.</p>
+        </div>
+      </div>
+
+      <div class="reel-item">
+        <video controls>
+          <source src="cinema.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="reel-content">
+          <h3>Advertisement</h3>
+          <p>Corporate ad with high-energy editing and motion graphics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard">
+    <h2>Consistency Dashboard</h2>
+    <p style="text-align:center;">How consistent Arif is in his work:</p>
+    <div class="dashboard">
+      <div class="progress">
+        <span>Project Delivery</span>
+        <div class="bar">
+          <div class="bar-fill" style="width: 95%;">95%</div>
+        </div>
+      </div>
+      <div class="progress">
+        <span>Client Satisfaction</span>
+        <div class="bar">
+          <div class="bar-fill" style="width: 90%;">90%</div>
+        </div>
+      </div>
+      <div class="progress">
+        <span>Editing Creativity</span>
+        <div class="bar">
+          <div class="bar-fill" style="width: 85%;">85%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Services</h2>
+    <div class="services">
+      <div class="service">
+        <h3>Video Editing</h3>
+        <p>Professional editing with smooth cuts and storytelling.</p>
+      </div>
+      <div class="service">
+        <h3>Color Grading</h3>
+        <p>Enhance your footage with cinematic color grading.</p>
+      </div>
+      <div class="service">
+        <h3>Motion Graphics</h3>
+        <p>Dynamic animations and text effects for your videos.</p>
+      </div>
+      <div class="service">
+        <h3>Trailer Editing</h3>
+        <p>Engaging trailers to highlight your films or events.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact">
+      <a href="mailto:arifujjaman013@gmail.com">Email Me</a>
+      <a href="https://t.me/+8801401054632" target="_blank">Contact on Telegram</a>
+      <a href="https://wa.me/8801401054632" target="_blank">Contact on WhatsApp</a>
+      <p>📞 Phone: +8801316636008</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Arif Mridha | All Rights Reserved</p>
+  </footer>
+</body>
+</html>
